@@ -1,11 +1,13 @@
-Perdifficile 0.1.0.1 is the first version. It reads your PDFs, sorts their pages, fills them in, signs them, and scans papers. It never changes the PDF you open: what you do goes in a copy beside it, saved after every change.
+New in 0.1.0.2: the small file can use the .NET that Roda's Spokes share. Nothing else is changed.
+
+Perdifficile reads your PDFs, sorts their pages, fills them in, signs them, and scans papers. It never changes the PDF you open: what you do goes in a copy beside it, saved after every change.
 
 ## Install
 
-1. Download `Spoke-Perdifficile-0.1.0.1-win-x64.zip`, and unpack it. You need 64-bit Windows 10 or 11.
+1. Download `Spoke-Perdifficile-0.1.0.2-win-x64.zip`, and unpack it. You need 64-bit Windows 10 or 11.
 2. Double-click `Perdifficile.exe`.
 
-The small file, `-net10`, is for PCs that have the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+The small file, `-net10`, is for Roda, and for PCs that have the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ## Things to know
 

@@ -11,7 +11,8 @@ dotnet build src/Perdifficile/Perdifficile.csproj
 dotnet test tests/Perdifficile.Tests/Perdifficile.Tests.csproj
 ```
 
-`pack.ps1` makes the files of a release in `release`: one zip with .NET in it, a small one without, and their checksums. A push to `main`
+`pack.ps1` makes the files of a release in `release`: one zip with .NET in it, a small one that uses the .NET in
+`..\DotNet` (Roda's) or the one in Windows, and their checksums. A push to `main`
 with a new version in `Directory.Build.props` publishes them (`.github/workflows/release.yml`).
 
 The tests draw letters and signatures with WPF, which draws nothing while Windows is locked.

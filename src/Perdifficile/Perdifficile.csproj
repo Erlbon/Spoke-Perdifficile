@@ -8,6 +8,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>Perdifficile.ico</ApplicationIcon>
   </PropertyGroup>
+  <!-- without .NET in it: the copy Roda's Spokes share, in the DotNet folder beside Perdifficile's; else the one installed in Windows -->
+  <PropertyGroup Condition="'$(SelfContained)' != 'true'">
+    <AppHostDotNetSearch>AppRelative;Global</AppHostDotNetSearch>
+    <AppHostRelativeDotNet>..\DotNet</AppHostRelativeDotNet>
+  </PropertyGroup>
 
   <ItemGroup>
     <!-- The pages: Google's PDFium, built by bblanchon. -->

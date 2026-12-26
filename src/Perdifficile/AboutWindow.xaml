@@ -1,0 +1,65 @@
+<Window x:Class="Perdifficile.AboutWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Perdifficile" Width="660" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource SettingsContentBackground}" Foreground="{DynamicResource RodaBarText}" FontFamily="{DynamicResource TextFont}" FontSize="13">
+    <Window.Resources>
+        <Style TargetType="Hyperlink">
+            <Setter Property="Foreground" Value="{DynamicResource RodaAccent}" />
+            <Setter Property="TextDecorations" Value="{x:Null}" />
+            <Setter Property="ToolTip" Value="{Binding NavigateUri, RelativeSource={RelativeSource Self}}" />
+            <EventSetter Event="RequestNavigate" Handler="OnLink" />
+        </Style>
+        <Style x:Key="Quiet" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource RodaBarMuted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Entry" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Georgia" />
+            <Setter Property="FontSize" Value="16.5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+    </Window.Resources>
+    <!-- An entry in a dictionary, the template every Roda Spoke shares (Spoke-Sincere, docs/SPOKE-TEMPLATE.md). -->
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource RodaBarLine}">
+            <DockPanel Margin="24,10">
+                <Button DockPanel.Dock="Right" Click="OnErlbon" Cursor="Hand" ToolTip="https://erlbon.github.io/" AutomationProperties.Name="erlbon">
+                    <Button.Template><ControlTemplate TargetType="Button"><ContentPresenter /></ControlTemplate></Button.Template>
+                    <!-- the mark: art\erlbon\erlbon-solid-black.svg of Spoke-Sincere, in its 100 x 100 units -->
+                    <Path x:Name="Mark" Stretch="Uniform" Width="28" Height="28" Data="M25 6.7 L75 6.7 96.5 44 91 50 96.5 56 75 93.3 63.5 93.3 63.5 79.3 67 79.3 80 57 63.5 57 63.5 43 80 43 67 20.7 56.5 20.7 56.5 93.3 43.5 93.3 43.5 20.7 33 20.7 20 43 36.5 43 36.5 57 20 57 33 79.3 36.5 79.3 36.5 93.3 25 93.3 0 50 Z" />
+                </Button>
+                <TextBlock VerticalAlignment="Center"><Hyperlink NavigateUri="https://erlbon.github.io/">made by erlbon</Hyperlink></TextBlock>
+            </DockPanel>
+        </Border>
+        <StackPanel Margin="28,22,28,18">
+            <DockPanel>
+                <Image x:Name="Icon48" DockPanel.Dock="Right" Width="48" Height="48" VerticalAlignment="Top" />
+                <StackPanel>
+                    <TextBlock Text="per·dif·fi·ci·le" FontFamily="Georgia" FontSize="37" FontWeight="Bold" />
+                    <TextBlock Text="adjective, from Latin perdifficilis" FontFamily="Georgia" FontSize="15" FontStyle="Italic" Foreground="{DynamicResource RodaBarMuted}" Margin="0,2,0,0" />
+                </StackPanel>
+            </DockPanel>
+            <Grid Margin="0,22,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="30" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Entry}" FontWeight="Bold" Text="1" />
+                <TextBlock Style="{StaticResource Entry}" Grid.Column="1" Text="very difficult." />
+                <TextBlock Style="{StaticResource Entry}" Grid.Row="1" FontWeight="Bold" Text="2" />
+                <TextBlock Style="{StaticResource Entry}" Grid.Row="1" Grid.Column="1" Text="what PDF used to be." />
+                <TextBlock Style="{StaticResource Entry}" Grid.Row="2" FontWeight="Bold" Text="3" />
+                <TextBlock Style="{StaticResource Entry}" Grid.Row="2" Grid.Column="1" Text="a program that reads your PDFs, sorts their pages, fills them in, signs them, and scans papers. The original is never changed; what you do goes in a copy beside it. It never goes online. A scanner on your own network is the only thing it talks to." />
+            </Grid>
+            <Button Style="{DynamicResource RodaButton}" Click="OnFeedback" HorizontalAlignment="Left" Margin="0,14,0,12" ToolTip="Opens a public page on GitHub with Perdifficile's and Windows' versions filled in. Nothing is sent until you send it there.">Send feedback...</Button>
+            <TextBlock x:Name="Note" Style="{StaticResource Quiet}" />
+            <TextBlock Style="{StaticResource Quiet}">
+                <Run x:Name="Version" />   ·   Apache License 2.0   ·   <Hyperlink NavigateUri="https://github.com/Erlbon/Spoke-Perdifficile">Perdifficile on GitHub</Hyperlink>   ·   <Hyperlink NavigateUri="https://github.com/Erlbon/Roda">the Roda Works</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0">
+                Built with <Hyperlink NavigateUri="https://pdfium.googlesource.com/pdfium/">PDFium</Hyperlink>, the PDF engine in Chrome, as built by <Hyperlink NavigateUri="https://github.com/bblanchon/pdfium-binaries">bblanchon</Hyperlink>,
+                and <Hyperlink NavigateUri="https://www.naps2.com/sdk">NAPS2.Sdk</Hyperlink>, the scanning part of NAPS2, under the LGPL 2.1 or later, on <Hyperlink NavigateUri="https://dotnet.microsoft.com/">.NET 10</Hyperlink> and <Hyperlink NavigateUri="https://github.com/dotnet/wpf">WPF</Hyperlink>.
+                Perdifficile is not made or approved by any of them. Their licences are in THIRD-PARTY-NOTICES.md beside the program.
+            </TextBlock>
+        </StackPanel>
+    </DockPanel>
+</Window>

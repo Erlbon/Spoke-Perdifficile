@@ -1,0 +1,278 @@
+<Window x:Class="Perdifficile.MainWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:look="clr-namespace:Perdifficile.Look" xmlns:local="clr-namespace:Perdifficile"
+        Title="Perdifficile" Width="1240" Height="900" MinWidth="980" MinHeight="600" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" AllowDrop="True" Background="{DynamicResource WindowMetal}" Foreground="{DynamicResource RodaBarText}"
+        FontFamily="{DynamicResource TextFont}" FontSize="14">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Geometry x:Key="IcoOpen">M1.5,13 v-9.5 h5 l1.5,2 h6.5 v7.5 z</Geometry>
+        <Geometry x:Key="IcoRead">M1.8,3.6 c2.6,-1.3 4.4,-1.3 6.2,0 v9.8 c-1.8,-1.3 -3.6,-1.3 -6.2,0 z M14.2,3.6 c-2.6,-1.3 -4.4,-1.3 -6.2,0 v9.8 c1.8,-1.3 3.6,-1.3 6.2,0 z</Geometry>
+        <Geometry x:Key="IcoPages">M2.2,4.9 h6.2 v8.9 h-6.2 z M4.9,4.9 v-2.7 h8.9 v8.9 h-5.4</Geometry>
+        <Geometry x:Key="IcoFill">M2.2,2.2 h11.6 v11.6 h-11.6 z M4.5,5.3 h7.1 M4.5,8 h4.5 M4.5,11.1 h2.7</Geometry>
+        <Geometry x:Key="IcoSign">M1.8,13.8 h12.4 M3.1,11.1 l.9,-3.1 l6.2,-5.8 l2.2,2.2 l-6.2,5.8 z</Geometry>
+        <Geometry x:Key="IcoScan">M2.2,9.3 h11.6 v4.5 h-11.6 z M2.7,7.1 l9.8,-4.9 M4.5,11.5 h4.5</Geometry>
+        <Geometry x:Key="IcoUndo">M5.8,2.7 L2.7,5.8 l3.1,3.1 M2.7,5.8 h6.6 a3.6,3.6 0 0 1 0,7.1 h-3.1</Geometry>
+        <Geometry x:Key="IcoPrint">M4.5,6.2 v-4 h7.1 v4 M4.5,11.5 h-2.3 v-5.3 h11.6 v5.3 h-2.2 M4.5,9.8 h7.1 v4 h-7.1 z</Geometry>
+        <Geometry x:Key="IcoLeft">M3.2,8.5 a5,5 0 1 0 1.6,-3.8 M4.6,1.8 v3.1 h3.1</Geometry>
+        <Geometry x:Key="IcoRight">M12.8,8.5 a5,5 0 1 1 -1.6,-3.8 M11.4,1.8 v3.1 h-3.1</Geometry>
+        <Geometry x:Key="IcoText">M3,4.6 v-1.8 h10 v1.8 M8,2.8 v10.4 M6.2,13.2 h3.6</Geometry>
+        <Geometry x:Key="IcoTick">M2.5,8.6 l3.6,3.8 l7.2,-8.6</Geometry>
+        <Geometry x:Key="IcoCross">M3.5,3.5 l9,9 M12.5,3.5 l-9,9</Geometry>
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource RodaButton}">
+            <Setter Property="Padding" Value="9,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+        </Style>
+        <Style x:Key="WideButton" TargetType="Button" BasedOn="{StaticResource RodaButton}">
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style x:Key="HotButton" TargetType="Button" BasedOn="{StaticResource RodaButtonHot}">
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="ToolChoice" TargetType="RadioButton" BasedOn="{StaticResource Choice}">
+            <Setter Property="Padding" Value="9,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="GroupName" Value="Tool" />
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+        </Style>
+        <Style x:Key="PutToggle" TargetType="ToggleButton" BasedOn="{StaticResource RodaToggle}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Setter Property="Padding" Value="2" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource RodaBarBack}" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Said" TargetType="TextBlock" BasedOn="{StaticResource Small}">
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel x:Name="All" Margin="8">
+        <!-- the title bar -->
+        <DockPanel DockPanel.Dock="Top" Height="34" Margin="4,0,0,6">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Style="{StaticResource WindowButton}" Click="OnMinimize" ToolTip="Minimize" AutomationProperties.Name="Minimize" Tag="M0,8 h10" />
+                <Button x:Name="MaxButton" Style="{StaticResource WindowButton}" Click="OnMaximize" ToolTip="Maximize" AutomationProperties.Name="Maximize" Tag="M0,0 h9 v9 h-9 z" />
+                <Button Style="{StaticResource WindowButton}" Click="OnClose" ToolTip="Close" AutomationProperties.Name="Close" Tag="M0,0 l9,9 M9,0 l-9,9" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button x:Name="UndoButton" Style="{StaticResource IconButton}" Click="OnUndo" IsEnabled="False" ToolTip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoUndo}" /></Button>
+                <Button x:Name="PrintButton" Style="{StaticResource IconButton}" Click="OnPrint" IsEnabled="False" ToolTip="Print (Ctrl+P)" AutomationProperties.Name="Print"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoPrint}" /></Button>
+            </StackPanel>
+            <Image x:Name="Logo" Width="20" Height="20" Margin="0,0,8,0" />
+            <Button Style="{StaticResource IconButton}" Click="OnOpen" ToolTip="Open a PDF (Ctrl+O)" WindowChrome.IsHitTestVisibleInChrome="True" VerticalAlignment="Center" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoOpen}" Margin="0,0,8,0" /><TextBlock Text="Open" /></StackPanel>
+            </Button>
+            <look:CutBorder x:Name="Tools" Style="{StaticResource Well}" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Tools">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="ReadTool" Style="{StaticResource ToolChoice}" Tag="Read" IsChecked="True" Checked="OnTool">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoRead}" Margin="0,0,7,0" /><TextBlock Text="Read" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="PagesTool" Style="{StaticResource ToolChoice}" Tag="Pages" Checked="OnTool">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoPages}" Margin="0,0,7,0" /><TextBlock Text="Pages" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="FillTool" Style="{StaticResource ToolChoice}" Tag="Fill" Checked="OnTool">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoFill}" Margin="0,0,7,0" /><TextBlock Text="Fill in" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="SignTool" Style="{StaticResource ToolChoice}" Tag="Sign" Checked="OnTool">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoSign}" Margin="0,0,7,0" /><TextBlock Text="Sign" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ScanTool" Style="{StaticResource ToolChoice}" Tag="Scan" Checked="OnTool">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoScan}" Margin="0,0,7,0" /><TextBlock Text="Scan" /></StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </look:CutBorder>
+            <TextBlock x:Name="NameText" Text="Perdifficile" FontSize="16" FontFamily="{DynamicResource HeadingFont}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+
+        <!-- where the copy is -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="4,8,4,0" MinHeight="28">
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" VerticalAlignment="Center"><Hyperlink Click="OnAbout" Foreground="{DynamicResource RodaBarMuted}">About Perdifficile</Hyperlink></TextBlock>
+            <TextBlock x:Name="PageText" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="0,0,16,0" MinWidth="84" />
+            <StackPanel x:Name="CopyRow" Orientation="Horizontal" Visibility="Collapsed" DockPanel.Dock="Right" Margin="0,0,16,0">
+                <CheckBox x:Name="RecycleTick" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip="When you close it, or open another one. It is off each time you start Perdifficile.">Put the original in the Recycle Bin</CheckBox>
+                <Button Style="{StaticResource IconButton}" Click="OnRename" ToolTip="Gives your copy another name, or puts it in another folder">Name it...</Button>
+                <Button Style="{StaticResource IconButton}" Click="OnFolder" ToolTip="Shows your copy in its folder">Show in folder</Button>
+            </StackPanel>
+            <TextBlock x:Name="SavedText" Style="{StaticResource Small}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+
+        <!-- all the pages -->
+        <look:CutBorder x:Name="StripPane" DockPanel.Dock="Left" Style="{StaticResource Pane}" Width="164" Margin="0,0,8,0" Padding="8,8,6,8" AllowDrop="True" Visibility="Collapsed">
+            <Grid>
+                <ListBox x:Name="Strip" Background="Transparent" BorderThickness="0" SelectionMode="Extended" ItemContainerStyle="{StaticResource StripItem}" SelectionChanged="OnStripPicked" KeyDown="OnStripKey"
+                         PreviewMouseLeftButtonDown="OnStripDown" PreviewMouseMove="OnStripMove" PreviewMouseLeftButtonUp="OnStripUp" LostMouseCapture="OnStripLost"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="Pages">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Border BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" HorizontalAlignment="Center"><local:SmallPage Sheet="{Binding Sheet}" Ink="{Binding Ink}" /></Border>
+                                <TextBlock Text="{Binding Number}" FontFamily="{DynamicResource SmallFont}" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border x:Name="GapLine" Height="4" Background="{DynamicResource RodaAccent}" VerticalAlignment="Top" Margin="0,0,12,0" IsHitTestVisible="False" Visibility="Collapsed" />
+            </Grid>
+        </look:CutBorder>
+
+        <!-- the tool -->
+        <look:CutBorder x:Name="ToolPane" DockPanel.Dock="Right" Style="{StaticResource Pane}" Width="246" Margin="8,0,0,0" Padding="12,10,4,10" Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                <Grid Margin="0,0,8,0">
+                    <HeaderedContentControl x:Name="ReadPanel" Style="{StaticResource Heading}" Header="Read">
+                        <StackPanel>
+                            <TextBlock Text="Find" Margin="0,0,0,4" />
+                            <TextBox x:Name="FindBox" Style="{StaticResource Line}" TextChanged="OnFindText" KeyDown="OnFindKey" AutomationProperties.Name="Find in this PDF" ToolTip="Find in this PDF (Ctrl+F)" />
+                            <TextBlock x:Name="FoundText" Style="{StaticResource Said}" AutomationProperties.LiveSetting="Polite" />
+                            <UniformGrid Rows="1" x:Name="FoundSteps" Visibility="Collapsed">
+                                <Button Style="{StaticResource WideButton}" Margin="0,6,3,0" Click="OnFindBack">Previous</Button>
+                                <Button Style="{StaticResource WideButton}" Margin="3,6,0,0" Click="OnFindNext">Next</Button>
+                            </UniformGrid>
+                            <TextBlock Text="Size" Margin="0,18,0,4" />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Left" Style="{StaticResource IconButton}" Margin="0" Width="34" Click="OnSmaller" ToolTip="Smaller (Ctrl and the wheel)" AutomationProperties.Name="Smaller"><Path Style="{StaticResource Icon}" Width="12" Data="M1,8 h10" /></Button>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Margin="0" Width="34" Click="OnLarger" ToolTip="Larger (Ctrl and the wheel)" AutomationProperties.Name="Larger"><Path Style="{StaticResource Icon}" Width="12" Data="M1,8 h10 M6,3 v10" /></Button>
+                                <TextBlock x:Name="ZoomText" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <UniformGrid Rows="1">
+                                <Button Style="{StaticResource WideButton}" Margin="0,6,3,0" Click="OnFitWidth" ToolTip="As wide as there is room for (Ctrl+0)">Fit width</Button>
+                                <Button Style="{StaticResource WideButton}" Margin="3,6,0,0" Click="OnFitPage" ToolTip="The whole page at once">Whole page</Button>
+                            </UniformGrid>
+                            <TextBlock x:Name="CopyHint" Style="{StaticResource Said}" Margin="0,18,0,0" />
+                        </StackPanel>
+                    </HeaderedContentControl>
+
+                    <HeaderedContentControl x:Name="PagesPanel" Style="{StaticResource Heading}" Header="Pages" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Small}" Text="Drag the pages to the left into the order you want. Hold Ctrl or Shift to pick several." />
+                            <UniformGrid Columns="2" Margin="0,8,0,0">
+                                <Button Style="{StaticResource WideButton}" Margin="0,0,3,6" Click="OnTurnLeft"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoLeft}" Margin="0,0,6,0" /><TextBlock Text="Turn left" /></StackPanel></Button>
+                                <Button Style="{StaticResource WideButton}" Margin="3,0,0,6" Click="OnTurnRight"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoRight}" Margin="0,0,6,0" /><TextBlock Text="Turn right" /></StackPanel></Button>
+                                <Button x:Name="UpButton" Style="{StaticResource WideButton}" Margin="0,0,3,6" Click="OnMoveUp">Move up</Button>
+                                <Button x:Name="DownButton" Style="{StaticResource WideButton}" Margin="3,0,0,6" Click="OnMoveDown">Move down</Button>
+                            </UniformGrid>
+                            <Button x:Name="OutButton" Style="{StaticResource WideButton}" Margin="0" Click="OnTakeOut" ToolTipService.ShowOnDisabled="True">Take out this page</Button>
+                            <Button x:Name="AloneButton" Style="{StaticResource WideButton}" Click="OnSaveAlone">Save this page alone...</Button>
+                            <Button x:Name="AddButton" Style="{StaticResource WideButton}" Margin="0,18,0,0" Click="OnAdd">Add a PDF or a picture...</Button>
+                            <TextBlock Style="{StaticResource Said}" Text="It goes in after the page you are on. You can also drop files on the pages to the left." />
+                        </StackPanel>
+                    </HeaderedContentControl>
+
+                    <HeaderedContentControl x:Name="FillPanel" Style="{StaticResource Heading}" Header="Fill in" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="FormText" Style="{StaticResource Small}" AutomationProperties.LiveSetting="Polite" />
+                            <StackPanel x:Name="PutRow">
+                                <TextBlock Text="Put on the page" Margin="0,18,0,6" />
+                                <UniformGrid Rows="1">
+                                    <ToggleButton x:Name="PutText" Style="{StaticResource PutToggle}" Tag="Text" Click="OnPut" ToolTip="Text" AutomationProperties.Name="Text"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoText}" /></ToggleButton>
+                                    <ToggleButton x:Name="PutTick" Style="{StaticResource PutToggle}" Tag="Tick" Click="OnPut" ToolTip="A tick" AutomationProperties.Name="A tick"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoTick}" /></ToggleButton>
+                                    <ToggleButton x:Name="PutCross" Style="{StaticResource PutToggle}" Tag="Cross" Click="OnPut" ToolTip="A cross" AutomationProperties.Name="A cross" Margin="0"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoCross}" /></ToggleButton>
+                                </UniformGrid>
+                                <TextBlock x:Name="PutHint" Style="{StaticResource Said}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </HeaderedContentControl>
+
+                    <HeaderedContentControl x:Name="SignPanel" Style="{StaticResource Heading}" Header="Sign" Visibility="Collapsed">
+                        <StackPanel>
+                            <StackPanel x:Name="HaveSignature">
+                                <!-- on white, as on the page: ink is dark in both looks -->
+                                <look:CutBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="10,8" Height="92">
+                                    <Image x:Name="SignaturePicture" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality" />
+                                </look:CutBorder>
+                                <Button Style="{StaticResource HotButton}" Click="OnSign">Put it on the page</Button>
+                                <Button Style="{StaticResource WideButton}" Click="OnDate">Put today's date there too</Button>
+                                <TextBlock Style="{StaticResource Said}" Text="Drag it to where it belongs. It is a picture, and no digital proof of who signed." />
+                                <Button Style="{StaticResource WideButton}" Margin="0,18,0,0" Click="OnDrawNew">Draw a new one</Button>
+                                <Button Style="{StaticResource WideButton}" Click="OnSignatureFile">Take it from a photo...</Button>
+                                <Button Style="{StaticResource WideButton}" Click="OnForget" ToolTip="Deletes the signature Perdifficile keeps. PDFs you have signed stay as they are.">Forget my signature</Button>
+                            </StackPanel>
+                            <StackPanel x:Name="NewSignature" Visibility="Collapsed">
+                                <TextBlock Style="{StaticResource Small}" Text="Write your name here with the mouse, a finger or a pen." Margin="0,0,0,6" />
+                                <look:CutBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="2">
+                                    <InkCanvas x:Name="Pad" Height="110" Background="White" StrokeCollected="OnStroke" AutomationProperties.Name="Draw your signature here" />
+                                </look:CutBorder>
+                                <UniformGrid Rows="1">
+                                    <Button x:Name="UseButton" Style="{StaticResource HotButton}" Margin="0,6,3,0" Click="OnUseDrawn" IsEnabled="False">Use this</Button>
+                                    <Button x:Name="WipeButton" Style="{StaticResource WideButton}" Margin="3,6,0,0" Click="OnWipe" IsEnabled="False">Start over</Button>
+                                </UniformGrid>
+                                <Button x:Name="CancelDraw" Style="{StaticResource WideButton}" Click="OnCancelDraw">Keep the old one</Button>
+                                <TextBlock Text="Or sign on white paper" Margin="0,18,0,0" />
+                                <Button Style="{StaticResource WideButton}" Click="OnSignatureFile">Take it from a photo...</Button>
+                                <TextBlock Style="{StaticResource Said}" Text="It is kept only on this PC, locked to your Windows account." />
+                            </StackPanel>
+                        </StackPanel>
+                    </HeaderedContentControl>
+
+                    <HeaderedContentControl x:Name="ScanPanel" Style="{StaticResource Heading}" Header="Scan" Visibility="Collapsed">
+                        <StackPanel>
+                            <StackPanel x:Name="Scanners" AutomationProperties.Name="Scanners" />
+                            <TextBlock x:Name="LookingText" Style="{StaticResource Small}" AutomationProperties.LiveSetting="Polite" />
+                            <StackPanel x:Name="ScanChoices" Margin="0,8,0,0">
+                                <look:CutBorder Style="{StaticResource Well}">
+                                    <UniformGrid Rows="1">
+                                        <RadioButton x:Name="GlassChoice" Style="{StaticResource Choice}" GroupName="From" IsChecked="True" Checked="OnScanFrom" ToolTip="One page at a time, on the glass">Glass</RadioButton>
+                                        <RadioButton x:Name="FeederChoice" Style="{StaticResource Choice}" GroupName="From" Checked="OnScanFrom" ToolTip="A stack of papers">Feeder</RadioButton>
+                                        <RadioButton x:Name="BothChoice" Style="{StaticResource Choice}" GroupName="From" Checked="OnScanFrom" ToolTip="A stack of papers, both sides of each" Visibility="Collapsed">Both</RadioButton>
+                                    </UniformGrid>
+                                </look:CutBorder>
+                                <look:CutBorder Style="{StaticResource Well}" Margin="0,6,0,0">
+                                    <UniformGrid Rows="1">
+                                        <RadioButton x:Name="ColourChoice" Style="{StaticResource Choice}" GroupName="Colour" IsChecked="True">Colour</RadioButton>
+                                        <RadioButton x:Name="GreyChoice" Style="{StaticResource Choice}" GroupName="Colour" ToolTip="A smaller file">Grey</RadioButton>
+                                    </UniformGrid>
+                                </look:CutBorder>
+                                <look:CutBorder x:Name="IntoChoices" Style="{StaticResource Well}" Margin="0,6,0,0">
+                                    <UniformGrid Rows="1">
+                                        <RadioButton x:Name="IntoThis" Style="{StaticResource Choice}" GroupName="Into" IsChecked="True" ToolTip="After the page you are on">Into this PDF</RadioButton>
+                                        <RadioButton x:Name="IntoNew" Style="{StaticResource Choice}" GroupName="Into">A new PDF</RadioButton>
+                                    </UniformGrid>
+                                </look:CutBorder>
+                                <Button x:Name="ScanButton" Style="{StaticResource HotButton}" Click="OnScan">Scan this page</Button>
+                                <Button x:Name="StopButton" Style="{StaticResource WideButton}" Click="OnStopScan" Visibility="Collapsed">Stop</Button>
+                            </StackPanel>
+                            <TextBlock x:Name="ScanText" Style="{StaticResource Said}" AutomationProperties.LiveSetting="Assertive" />
+                            <Button x:Name="LookAgain" Style="{StaticResource WideButton}" Margin="0,18,0,0" Click="OnLookAgain">Look for scanners again</Button>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                </Grid>
+            </ScrollViewer>
+        </look:CutBorder>
+
+        <DockPanel>
+            <!-- something the user must know or decide -->
+            <look:CutBorder x:Name="Notice" DockPanel.Dock="Top" Style="{StaticResource Pane}" BorderBrush="{DynamicResource LevelWarn}" Margin="0,0,0,8" Padding="12,8" Visibility="Collapsed">
+                <DockPanel>
+                    <StackPanel x:Name="NoticeButtons" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" />
+                    <TextBlock x:Name="NoticeText" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" />
+                </DockPanel>
+            </look:CutBorder>
+            <look:CutBorder Style="{StaticResource Pane}" Padding="1" Background="{DynamicResource SettingsWindowBackground}">
+                <Grid>
+                    <local:Desk x:Name="Desk" AutomationProperties.Name="The PDF" Visibility="Collapsed" />
+                    <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460" Margin="20">
+                        <TextBlock x:Name="EmptyText" FontSize="21" FontFamily="{DynamicResource HeadingFont}" TextAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock x:Name="EmptyMore" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" />
+                        <StackPanel x:Name="EmptyButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+                            <Button Style="{StaticResource HotButton}" Padding="18,4" Margin="0,0,8,0" Click="OnOpen">Open a PDF</Button>
+                            <Button Style="{StaticResource RodaButton}" Padding="18,4" Click="OnStartScan">Scan a paper</Button>
+                        </StackPanel>
+                        <StackPanel x:Name="PasswordRow" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0" Visibility="Collapsed">
+                            <PasswordBox x:Name="PasswordBox" Style="{StaticResource Line}" Width="220" Margin="0,0,8,0" KeyDown="OnPasswordKey" AutomationProperties.Name="The PDF's password" />
+                            <Button Style="{StaticResource HotButton}" Margin="0" Click="OnPassword">Open it</Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </look:CutBorder>
+        </DockPanel>
+    </DockPanel>
+</Window>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>Perdifficile.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The pages: Google's PDFium, built by bblanchon. -->
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="162.0.8230" />
+    <!-- The scanner. LGPL: its files stay separate beside the program, so that anyone can put in another version. -->
+    <PackageReference Include="NAPS2.Sdk" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Images.Wpf" Version="1.6.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Roda's typefaces: Jost and Atkinson Hyperlegible Next (SIL Open Font License 1.1, the *-OFL.txt files beside them). -->
+    <Resource Include="Fonts\*.ttf" />
+    <None Include="Fonts\*-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE;..\..\THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\licences\*" Link="licences\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The dark and the light icon follow Windows' setting (WindowIcon). -->
+    <EmbeddedResource Include="Perdifficile.ico;Perdifficile-light.ico" LogicalName="%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Perdifficile.Tests" />
+  </ItemGroup>
+
+</Project>

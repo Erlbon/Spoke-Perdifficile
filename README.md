@@ -5,7 +5,8 @@ Spoke-Perdifficile reads your PDFs, sorts their pages, fills them in, signs them
 
 *Perdifficile* is Latin for "very difficult". That is what PDF used to be. The letters P, D and F are in it, in that order.
 
-**There is no release yet.** This is an early version.
+Get it from [the releases](https://github.com/Erlbon/Spoke-Perdifficile/releases). This is an early version; scanning is not tested with a real
+scanner yet.
 
 ## What it does
 
@@ -41,7 +42,8 @@ It does not check whether a digital signature is valid.
 ## What you need
 
 - 64-bit Windows 10 or 11
-- The [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Nothing more for the large zip: .NET is in it. The small one (`-net10`) needs the
+  [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - To scan: a scanner that Windows knows, or one on your network that speaks eSCL (also called AirScan)
 
 Perdifficile never goes online. It only talks to scanners on your own network, and only when you choose **Scan**.

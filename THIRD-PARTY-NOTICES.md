@@ -6,7 +6,8 @@ Perdifficile is licensed under the Apache License 2.0 (`LICENSE`). It comes with
 
 It reads, draws and writes the PDFs. `pdfium.dll` is PDFium (https://pdfium.googlesource.com/pdfium/, Copyright The PDFium Authors,
 BSD 3-Clause and Apache License 2.0), as built by Benoît Blanchon (https://github.com/bblanchon/pdfium-binaries, chromium/8230,
-Apache License 2.0). PDFium contains parts by others, among them FreeType, libjpeg-turbo, OpenJPEG, Little CMS, zlib and Anti-Grain Geometry.
+MIT License). PDFium contains parts by others, among them FreeType, libjpeg-turbo, OpenJPEG, Little CMS, zlib and Anti-Grain Geometry.
+All the licences are in `licences/PDFium.txt`.
 
 ## NAPS2.Sdk
 
@@ -15,13 +16,13 @@ It speaks to the scanner. NAPS2.Sdk, NAPS2.Images, NAPS2.Images.Wpf, NAPS2.Inter
 text is in `licences/NAPS2-LGPL-2.1.txt`. They are not changed, and they are files of their own beside the program, so you can put in
 your own version. The source is at https://github.com/cyanfish/naps2.
 
-These come with it:
+These come with it. The full texts of their licences are in `licences/Other-parts.txt`.
 
 | Part | Copyright | Licence |
 |---|---|---|
 | NAPS2.PdfSharp 1.0.2 (`PdfSharpCore.dll`) | 2005-2007 empira Software GmbH, 2016 David Dunscombe | MIT |
 | NAPS2.Mdns 1.0.1 (`Makaretu.Dns.Multicast.New.dll`), Makaretu.Dns 2.0.1 | 2018-2019 Richard Schneider | MIT |
-| NAPS2.NTwain 1.0.1 (`NTwain.dll`) | the NTwain authors | MIT |
+| NAPS2.NTwain 1.0.1 (`NTwain.dll`) | 2012 Yin-Chun Wang | MIT |
 | NAPS2.Wia 2.0.3 | 2018-2023 Ben Olden-Cooligan | MIT |
 | SharpZipLib 1.4.2 | 2000-2022 SharpZipLib Contributors | MIT |
 | StandardSocketsHttpHandler 2.2.0 | Tal Aloni, .NET Foundation and Contributors | MIT |
@@ -41,7 +42,3 @@ changed and are not sold on their own. Text you write on a page is saved in the 
 - Jost: https://github.com/indestructible-type/Jost, version 3.710 (Regular, SemiBold, Bold). Copyright 2020 The Jost Project Authors.
 - Atkinson Hyperlegible Next: https://github.com/googlefonts/atkinson-hyperlegible-next, version 2.001 (Regular, Bold), made by the
   Braille Institute of America. Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors.
-
-## Before the first release
-
-The full licence texts of PDFium's own parts and of the parts in the table must be put in `licences`.

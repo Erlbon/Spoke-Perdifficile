@@ -2,12 +2,12 @@
      pages, and what lies on a page. A page is white paper in both looks, so what lies on it has colours of its own. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:look="clr-namespace:Perdifficile.Look">
+                    xmlns:deco="clr-namespace:Roda.Common">
     <FontFamily x:Key="TextFont">pack://application:,,,/Perdifficile;component/Fonts/#Jost, Segoe UI</FontFamily>
     <FontFamily x:Key="HeadingFont">pack://application:,,,/Perdifficile;component/Fonts/#Jost SemiBold, Segoe UI Semibold</FontFamily>
     <FontFamily x:Key="SmallFont">pack://application:,,,/Perdifficile;component/Fonts/#Atkinson Hyperlegible Next, Segoe UI</FontFamily>
 
-    <Style x:Key="Pane" TargetType="look:CutBorder">
+    <Style x:Key="Pane" TargetType="deco:DecoBorder">
         <Setter Property="Background" Value="{DynamicResource PaneMetal}" />
         <Setter Property="BorderBrush" Value="{DynamicResource RodaBarLine}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -47,7 +47,7 @@
     </Style>
 
     <!-- choices in a row: the well, and one of them raised -->
-    <Style x:Key="Well" TargetType="look:CutBorder">
+    <Style x:Key="Well" TargetType="deco:DecoBorder">
         <Setter Property="Background" Value="{DynamicResource SettingsWindowBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource RodaBarLine}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -63,9 +63,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <look:CutBorder x:Name="bd" CornerRadius="3" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                    <deco:DecoBorder x:Name="bd" CornerRadius="3" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
-                    </look:CutBorder>
+                    </deco:DecoBorder>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource MenuHeaderButtonRaised}" />
@@ -95,9 +95,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <DockPanel Background="Transparent">
-                        <look:CutBorder x:Name="box" Width="16" Height="16" CornerRadius="3" BorderThickness="1" Background="{DynamicResource SettingsTextBoxBackground}" BorderBrush="{DynamicResource RodaBarLine}" SnapsToDevicePixels="True">
+                        <deco:DecoBorder x:Name="box" Width="16" Height="16" CornerRadius="3" BorderThickness="1" Background="{DynamicResource SettingsTextBoxBackground}" BorderBrush="{DynamicResource RodaBarLine}" SnapsToDevicePixels="True">
                             <Path x:Name="tick" Data="M2.5,7 L5.5,10 L11,3.5" Stroke="{DynamicResource RodaAccent}" StrokeThickness="2.2" Visibility="Hidden" />
-                        </look:CutBorder>
+                        </deco:DecoBorder>
                         <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
                     </DockPanel>
                     <ControlTemplate.Triggers>
@@ -181,9 +181,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <look:CutBorder x:Name="bd" CornerRadius="4" BorderThickness="1" Padding="5" Background="{DynamicResource RodaBarRise}" BorderBrush="{DynamicResource RodaBarLine}" SnapsToDevicePixels="True">
+                    <deco:DecoBorder x:Name="bd" CornerRadius="4" BorderThickness="1" Padding="5" Background="{DynamicResource RodaBarRise}" BorderBrush="{DynamicResource RodaBarLine}" SnapsToDevicePixels="True">
                         <ContentPresenter />
-                    </look:CutBorder>
+                    </deco:DecoBorder>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource MenuHeaderButtonRaised}" />
@@ -212,10 +212,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Control">
-                    <look:CutBorder x:Name="bd" CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    <deco:DecoBorder x:Name="bd" CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
-                    </look:CutBorder>
+                    </deco:DecoBorder>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource RodaAccent}" />
@@ -324,10 +324,10 @@
                             <ContentPresenter x:Name="picked" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" Margin="3,0,14,0" VerticalAlignment="Center" />
                             <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Background="Transparent" BorderThickness="0" Padding="1,0" Margin="0,0,14,0" VerticalContentAlignment="Center" Foreground="Black" />
                             <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
-                                <look:CutBorder CornerRadius="6" BorderThickness="1" Background="{DynamicResource SettingsContentBackground}" BorderBrush="{DynamicResource RodaBarLine}" Padding="4"
+                                <deco:DecoBorder CornerRadius="6" BorderThickness="1" Background="{DynamicResource SettingsContentBackground}" BorderBrush="{DynamicResource RodaBarLine}" Padding="4"
                                                 MinWidth="150" MaxHeight="320" TextElement.Foreground="{DynamicResource RodaBarText}" TextElement.FontSize="13">
                                     <ScrollViewer><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" /></ScrollViewer>
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                             </Popup>
                         </Grid>
                     </Border>
@@ -365,9 +365,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <look:CutBorder x:Name="bd" CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1">
+                    <deco:DecoBorder x:Name="bd" CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1">
                         <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.3" HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True" />
-                    </look:CutBorder>
+                    </deco:DecoBorder>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource MenuHeaderButtonRaised}" />

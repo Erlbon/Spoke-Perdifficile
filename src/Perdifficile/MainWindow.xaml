@@ -1,6 +1,6 @@
 <Window x:Class="Perdifficile.MainWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:look="clr-namespace:Perdifficile.Look" xmlns:local="clr-namespace:Perdifficile"
+        xmlns:deco="clr-namespace:Roda.Common" xmlns:local="clr-namespace:Perdifficile"
         Title="Perdifficile" Width="1240" Height="900" MinWidth="980" MinHeight="600" WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True" AllowDrop="True" Background="{DynamicResource WindowMetal}" Foreground="{DynamicResource RodaBarText}"
         FontFamily="{DynamicResource TextFont}" FontSize="14">
@@ -71,7 +71,7 @@
             <Button Style="{StaticResource IconButton}" Click="OnOpen" ToolTip="Open a PDF (Ctrl+O)" WindowChrome.IsHitTestVisibleInChrome="True" VerticalAlignment="Center" Margin="0,0,8,0">
                 <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoOpen}" Margin="0,0,8,0" /><TextBlock Text="Open" /></StackPanel>
             </Button>
-            <look:CutBorder x:Name="Tools" Style="{StaticResource Well}" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Tools">
+            <deco:DecoBorder x:Name="Tools" Style="{StaticResource Well}" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Tools">
                 <StackPanel Orientation="Horizontal">
                     <RadioButton x:Name="ReadTool" Style="{StaticResource ToolChoice}" Tag="Read" IsChecked="True" Checked="OnTool">
                         <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoRead}" Margin="0,0,7,0" /><TextBlock Text="Read" /></StackPanel>
@@ -89,7 +89,7 @@
                         <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoScan}" Margin="0,0,7,0" /><TextBlock Text="Scan" /></StackPanel>
                     </RadioButton>
                 </StackPanel>
-            </look:CutBorder>
+            </deco:DecoBorder>
             <TextBlock x:Name="NameText" Text="Perdifficile" FontSize="16" FontFamily="{DynamicResource HeadingFont}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis" />
         </DockPanel>
 
@@ -106,7 +106,7 @@
         </DockPanel>
 
         <!-- all the pages -->
-        <look:CutBorder x:Name="StripPane" DockPanel.Dock="Left" Style="{StaticResource Pane}" Width="164" Margin="0,0,8,0" Padding="8,8,6,8" AllowDrop="True" Visibility="Collapsed">
+        <deco:DecoBorder x:Name="StripPane" DockPanel.Dock="Left" Style="{StaticResource Pane}" Width="164" Margin="0,0,8,0" Padding="8,8,6,8" AllowDrop="True" Visibility="Collapsed">
             <Grid>
                 <ListBox x:Name="Strip" Background="Transparent" BorderThickness="0" SelectionMode="Extended" ItemContainerStyle="{StaticResource StripItem}" SelectionChanged="OnStripPicked" KeyDown="OnStripKey"
                          PreviewMouseLeftButtonDown="OnStripDown" PreviewMouseMove="OnStripMove" PreviewMouseLeftButtonUp="OnStripUp" LostMouseCapture="OnStripLost"
@@ -122,10 +122,10 @@
                 </ListBox>
                 <Border x:Name="GapLine" Height="4" Background="{DynamicResource RodaAccent}" VerticalAlignment="Top" Margin="0,0,12,0" IsHitTestVisible="False" Visibility="Collapsed" />
             </Grid>
-        </look:CutBorder>
+        </deco:DecoBorder>
 
         <!-- the tool -->
-        <look:CutBorder x:Name="ToolPane" DockPanel.Dock="Right" Style="{StaticResource Pane}" Width="246" Margin="8,0,0,0" Padding="12,10,4,10" Visibility="Collapsed">
+        <deco:DecoBorder x:Name="ToolPane" DockPanel.Dock="Right" Style="{StaticResource Pane}" Width="246" Margin="8,0,0,0" Padding="12,10,4,10" Visibility="Collapsed">
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                 <Grid Margin="0,0,8,0">
                     <HeaderedContentControl x:Name="ReadPanel" Style="{StaticResource Heading}" Header="Read">
@@ -186,9 +186,9 @@
                         <StackPanel>
                             <StackPanel x:Name="HaveSignature">
                                 <!-- on white, as on the page: ink is dark in both looks -->
-                                <look:CutBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="10,8" Height="92">
+                                <deco:DecoBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="10,8" Height="92">
                                     <Image x:Name="SignaturePicture" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality" />
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <Button Style="{StaticResource HotButton}" Click="OnSign">Put it on the page</Button>
                                 <Button Style="{StaticResource WideButton}" Click="OnDate">Put today's date there too</Button>
                                 <TextBlock Style="{StaticResource Said}" Text="Drag it to where it belongs. It is a picture, and no digital proof of who signed." />
@@ -198,9 +198,9 @@
                             </StackPanel>
                             <StackPanel x:Name="NewSignature" Visibility="Collapsed">
                                 <TextBlock Style="{StaticResource Small}" Text="Write your name here with the mouse, a finger or a pen." Margin="0,0,0,6" />
-                                <look:CutBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="2">
+                                <deco:DecoBorder CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RodaBarLine}" Background="White" Padding="2">
                                     <InkCanvas x:Name="Pad" Height="110" Background="White" StrokeCollected="OnStroke" AutomationProperties.Name="Draw your signature here" />
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <UniformGrid Rows="1">
                                     <Button x:Name="UseButton" Style="{StaticResource HotButton}" Margin="0,6,3,0" Click="OnUseDrawn" IsEnabled="False">Use this</Button>
                                     <Button x:Name="WipeButton" Style="{StaticResource WideButton}" Margin="3,6,0,0" Click="OnWipe" IsEnabled="False">Start over</Button>
@@ -218,25 +218,25 @@
                             <StackPanel x:Name="Scanners" AutomationProperties.Name="Scanners" />
                             <TextBlock x:Name="LookingText" Style="{StaticResource Small}" AutomationProperties.LiveSetting="Polite" />
                             <StackPanel x:Name="ScanChoices" Margin="0,8,0,0">
-                                <look:CutBorder Style="{StaticResource Well}">
+                                <deco:DecoBorder Style="{StaticResource Well}">
                                     <UniformGrid Rows="1">
                                         <RadioButton x:Name="GlassChoice" Style="{StaticResource Choice}" GroupName="From" IsChecked="True" Checked="OnScanFrom" ToolTip="One page at a time, on the glass">Glass</RadioButton>
                                         <RadioButton x:Name="FeederChoice" Style="{StaticResource Choice}" GroupName="From" Checked="OnScanFrom" ToolTip="A stack of papers">Feeder</RadioButton>
                                         <RadioButton x:Name="BothChoice" Style="{StaticResource Choice}" GroupName="From" Checked="OnScanFrom" ToolTip="A stack of papers, both sides of each" Visibility="Collapsed">Both</RadioButton>
                                     </UniformGrid>
-                                </look:CutBorder>
-                                <look:CutBorder Style="{StaticResource Well}" Margin="0,6,0,0">
+                                </deco:DecoBorder>
+                                <deco:DecoBorder Style="{StaticResource Well}" Margin="0,6,0,0">
                                     <UniformGrid Rows="1">
                                         <RadioButton x:Name="ColourChoice" Style="{StaticResource Choice}" GroupName="Colour" IsChecked="True">Colour</RadioButton>
                                         <RadioButton x:Name="GreyChoice" Style="{StaticResource Choice}" GroupName="Colour" ToolTip="A smaller file">Grey</RadioButton>
                                     </UniformGrid>
-                                </look:CutBorder>
-                                <look:CutBorder x:Name="IntoChoices" Style="{StaticResource Well}" Margin="0,6,0,0">
+                                </deco:DecoBorder>
+                                <deco:DecoBorder x:Name="IntoChoices" Style="{StaticResource Well}" Margin="0,6,0,0">
                                     <UniformGrid Rows="1">
                                         <RadioButton x:Name="IntoThis" Style="{StaticResource Choice}" GroupName="Into" IsChecked="True" ToolTip="After the page you are on">Into this PDF</RadioButton>
                                         <RadioButton x:Name="IntoNew" Style="{StaticResource Choice}" GroupName="Into">A new PDF</RadioButton>
                                     </UniformGrid>
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <Button x:Name="ScanButton" Style="{StaticResource HotButton}" Click="OnScan">Scan this page</Button>
                                 <Button x:Name="StopButton" Style="{StaticResource WideButton}" Click="OnStopScan" Visibility="Collapsed">Stop</Button>
                             </StackPanel>
@@ -246,17 +246,17 @@
                     </HeaderedContentControl>
                 </Grid>
             </ScrollViewer>
-        </look:CutBorder>
+        </deco:DecoBorder>
 
         <DockPanel>
             <!-- something the user must know or decide -->
-            <look:CutBorder x:Name="Notice" DockPanel.Dock="Top" Style="{StaticResource Pane}" BorderBrush="{DynamicResource LevelWarn}" Margin="0,0,0,8" Padding="12,8" Visibility="Collapsed">
+            <deco:DecoBorder x:Name="Notice" DockPanel.Dock="Top" Style="{StaticResource Pane}" BorderBrush="{DynamicResource LevelWarn}" Margin="0,0,0,8" Padding="12,8" Visibility="Collapsed">
                 <DockPanel>
                     <StackPanel x:Name="NoticeButtons" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" />
                     <TextBlock x:Name="NoticeText" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" />
                 </DockPanel>
-            </look:CutBorder>
-            <look:CutBorder Style="{StaticResource Pane}" Padding="1" Background="{DynamicResource SettingsWindowBackground}">
+            </deco:DecoBorder>
+            <deco:DecoBorder Style="{StaticResource Pane}" Padding="1" Background="{DynamicResource SettingsWindowBackground}">
                 <Grid>
                     <local:Desk x:Name="Desk" AutomationProperties.Name="The PDF" Visibility="Collapsed" />
                     <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460" Margin="20">
@@ -272,7 +272,7 @@
                         </StackPanel>
                     </StackPanel>
                 </Grid>
-            </look:CutBorder>
+            </deco:DecoBorder>
         </DockPanel>
     </DockPanel>
 </Window>

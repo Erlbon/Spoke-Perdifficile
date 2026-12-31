@@ -17,7 +17,7 @@ internal static partial class Palette
     public static void Apply(ResourceDictionary into)
     {
         Dark = IsDark();
-        foreach (string file in new[] { Dark ? "Dark" : "MetalLight", "Buttons", "Controls" })
+        foreach (string file in new[] { Dark ? "Dark" : "MetalLight", "../Roda-Look/Buttons", "Controls" })
             into.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri($"/Perdifficile;component/Look/{file}.xaml", UriKind.Relative) });
     }
 

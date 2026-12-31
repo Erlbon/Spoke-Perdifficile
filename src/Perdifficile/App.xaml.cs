@@ -9,7 +9,8 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        RodaErrors.Catch(this, "Perdifficile");
+        RodaLanguage.Start(Resources);
+        RodaErrors.Catch(this, "Perdifficile", RodaLanguage.Norwegian);
         Look.Palette.Apply(Resources);
         // A window for each file, as when they are opened one by one.
         foreach (string? file in e.Args.Length > 0 ? e.Args : [null])

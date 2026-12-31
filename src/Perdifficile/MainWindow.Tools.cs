@@ -15,6 +15,7 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using NAPS2.Scan;
 using NAPS2.Scan.Exceptions;
+using Roda.Common;
 
 namespace Perdifficile;
 
@@ -26,7 +27,7 @@ internal sealed class StripItem(Sheet sheet, int number) : INotifyPropertyChange
     public Sheet Sheet { get => sheet; set { if (value != sheet) { sheet = value; Tell(); } } }
     public int Number { get => number; set { if (value != number) { number = value; Tell(); Tell(nameof(Name)); } } }
     public int Ink { get => _ink; set { if (value != _ink) { _ink = value; Tell(); } } }
-    public string Name => $"Page {number}";
+    public string Name => RodaLanguage.Text($"Page {number}");
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -257,7 +258,7 @@ internal sealed partial class MainWindow
         string near = work.Copy ?? work.Original!;
         var ask = new SaveFileDialog
         {
-            Title = part.Sheets.Count == 1 ? "Save this page alone" : "Save these pages alone", Filter = "PDF|*.pdf", DefaultExt = ".pdf",
+            Title = RodaLanguage.Text(part.Sheets.Count == 1 ? "Save this page alone" : "Save these pages alone"), Filter = "PDF|*.pdf", DefaultExt = ".pdf",
             InitialDirectory = Path.GetDirectoryName(near), FileName = $"{Work.Plain(work.Name)} - page{(part.Sheets.Count == 1 ? "" : "s")} {(numbers.Length < 30 ? numbers : "picked")}.pdf",
         };
         if (ask.ShowDialog(this) != true) return;
@@ -277,7 +278,7 @@ internal sealed partial class MainWindow
 
     private async void OnAdd(object sender, RoutedEventArgs e)
     {
-        var ask = new OpenFileDialog { Title = "Add a PDF or a picture", Multiselect = true, Filter = $"PDFs and pictures|*.pdf;{string.Join(';', Files.Pictures.Select(p => "*" + p))}|All files|*.*" };
+        var ask = new OpenFileDialog { Title = RodaLanguage.Text("Add a PDF or a picture"), Multiselect = true, Filter = $"{RodaLanguage.Text("PDFs and pictures")}|*.pdf;{string.Join(';', Files.Pictures.Select(p => "*" + p))}|{RodaLanguage.Text("All files")}|*.*" };
         if (ask.ShowDialog(this) == true) await Add(ask.FileNames);
     }
 
@@ -371,7 +372,7 @@ internal sealed partial class MainWindow
 
     private async void OnSignatureFile(object sender, RoutedEventArgs e)
     {
-        var ask = new OpenFileDialog { Title = "A photo or a scan of your signature on white paper", Filter = $"Pictures|{string.Join(';', Files.Pictures.Select(p => "*" + p))}" };
+        var ask = new OpenFileDialog { Title = RodaLanguage.Text("A photo or a scan of your signature on white paper"), Filter = $"{RodaLanguage.Text("Pictures")}|{string.Join(';', Files.Pictures.Select(p => "*" + p))}" };
         if (ask.ShowDialog(this) != true) return;
         try
         {

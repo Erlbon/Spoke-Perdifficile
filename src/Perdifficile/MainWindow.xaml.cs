@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using Roda.Common;
 
 namespace Perdifficile;
 
@@ -51,7 +52,7 @@ internal sealed partial class MainWindow : Window
 
     private async Task AskAndOpen()
     {
-        var ask = new OpenFileDialog { Title = "Open a PDF", Filter = $"PDF|*.pdf|Pictures|{string.Join(';', Files.Pictures.Select(p => "*" + p))}|All files|*.*" };
+        var ask = new OpenFileDialog { Title = RodaLanguage.Text("Open a PDF"), Filter = $"PDF|*.pdf|{RodaLanguage.Text("Pictures")}|{string.Join(';', Files.Pictures.Select(p => "*" + p))}|{RodaLanguage.Text("All files")}|*.*" };
         if (ask.ShowDialog(this) == true) await OpenFile(ask.FileName);
     }
 
@@ -258,7 +259,7 @@ internal sealed partial class MainWindow : Window
         Desk.FinishWriting();
         var ask = new SaveFileDialog
         {
-            Title = "Name your copy", Filter = "PDF|*.pdf", DefaultExt = ".pdf", FileName = work.Name + ".pdf",
+            Title = RodaLanguage.Text("Name your copy"), Filter = "PDF|*.pdf", DefaultExt = ".pdf", FileName = work.Name + ".pdf",
             InitialDirectory = Path.GetDirectoryName(work.Copy ?? work.Original),
         };
         if (ask.ShowDialog(this) != true) return;

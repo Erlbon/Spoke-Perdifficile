@@ -4,7 +4,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:deco="clr-namespace:Roda.Common">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Perdifficile;component/Roda-Look/Buttons.xaml" />
+        <ResourceDictionary Source="/Perdifficile;component/Roda-Look/Window.xaml" />
         <ResourceDictionary Source="/Perdifficile;component/Roda-Look/Inputs.xaml" />
         <ResourceDictionary Source="/Perdifficile;component/Roda-Look/ScrollBar.xaml" />
     </ResourceDictionary.MergedDictionaries>

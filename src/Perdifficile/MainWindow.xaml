@@ -131,7 +131,7 @@
                     <HeaderedContentControl x:Name="ReadPanel" Style="{StaticResource Heading}" Header="Read">
                         <StackPanel>
                             <TextBlock Text="Find" Margin="0,0,0,4" />
-                            <TextBox x:Name="FindBox" Style="{StaticResource Line}" TextChanged="OnFindText" KeyDown="OnFindKey" AutomationProperties.Name="Find in this PDF" ToolTip="Find in this PDF (Ctrl+F)" />
+                            <TextBox x:Name="FindBox" Style="{StaticResource RodaTextBox}" TextChanged="OnFindText" KeyDown="OnFindKey" AutomationProperties.Name="Find in this PDF" ToolTip="Find in this PDF (Ctrl+F)" />
                             <TextBlock x:Name="FoundText" Style="{StaticResource Said}" AutomationProperties.LiveSetting="Polite" />
                             <UniformGrid Rows="1" x:Name="FoundSteps" Visibility="Collapsed">
                                 <Button Style="{StaticResource WideButton}" Margin="0,6,3,0" Click="OnFindBack">Previous</Button>
@@ -267,7 +267,7 @@
                             <Button Style="{StaticResource RodaButton}" Padding="18,4" Click="OnStartScan">Scan a paper</Button>
                         </StackPanel>
                         <StackPanel x:Name="PasswordRow" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0" Visibility="Collapsed">
-                            <PasswordBox x:Name="PasswordBox" Style="{StaticResource Line}" Width="220" Margin="0,0,8,0" KeyDown="OnPasswordKey" AutomationProperties.Name="The PDF's password" />
+                            <PasswordBox x:Name="PasswordBox" Style="{StaticResource RodaPasswordBox}" Width="220" Margin="0,0,8,0" KeyDown="OnPasswordKey" AutomationProperties.Name="The PDF's password" />
                             <Button Style="{StaticResource HotButton}" Margin="0" Click="OnPassword">Open it</Button>
                         </StackPanel>
                     </StackPanel>

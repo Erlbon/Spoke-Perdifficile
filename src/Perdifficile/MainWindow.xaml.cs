@@ -30,7 +30,6 @@ internal sealed partial class MainWindow : Window
     {
         InitializeComponent();
         WindowIcon.Follow(this);
-        Logo.Source = WindowIcon.Picture(!Perdifficile.Look.Palette.Dark, 24);
         Strip.ItemsSource = _strip;
         Desk.CurrentChanged += ShowCurrent;
         Desk.ZoomChanged += () => ZoomText.Text = $"{Desk.Percent}%";
@@ -38,12 +37,6 @@ internal sealed partial class MainWindow : Window
         Desk.Changed += sheet => Do(_work!.Now.With(sheet));
         Desk.FilledIn += (sheet, field, value) => Do(_work!.Now.FilledIn(sheet.Source, field, value));
         _findSoon.Tick += (_, _) => { _findSoon.Stop(); Find(); };
-        StateChanged += (_, _) =>
-        {
-            // A maximized window reaches past the screen by the width of its frame.
-            All.Margin = new Thickness(WindowState == WindowState.Maximized ? 15 : 8);
-            MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
-        };
         // Windows shuts down and gives a program a few seconds: enough for the last change, not for questions.
         Application.Current.SessionEnding += (_, _) => { Desk.FinishWriting(); _work?.SaveAtOnce(); _done = true; };
         ShowWork();
@@ -220,7 +213,6 @@ internal sealed partial class MainWindow : Window
 
     private void ShowSaved()
     {
-        NameText.Text = _work?.Name ?? "Perdifficile";
         Title = _work is null ? "Perdifficile" : $"{_work.Name} - Perdifficile";
         CopyRow.Visibility = _work?.Copy is null ? Visibility.Collapsed : Visibility.Visible;
         RecycleTick.Visibility = _work?.Original is null ? Visibility.Collapsed : Visibility.Visible;
@@ -459,12 +451,6 @@ internal sealed partial class MainWindow : Window
     }
 
     // ---------- the window ----------
-
-    private void OnMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
-
-    private void OnMaximize(object sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
-
-    private void OnClose(object sender, RoutedEventArgs e) => Close();
 
     private void OnAbout(object sender, RoutedEventArgs e) => AboutWindow.ShowFor(this);
 }

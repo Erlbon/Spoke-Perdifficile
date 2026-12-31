@@ -16,7 +16,7 @@ internal static class Signature
     {
         get
         {
-            string home = Path.Combine(RodaPlaces.Folder, "Home", Environment.UserName);
+            string home = Path.Combine(Roda.Common.RodaSettings.Folder, "Home", Environment.UserName);
             string folder = Directory.Exists(home) ? home : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             return Path.Combine(folder, "Perdifficile", "signature.bin");
         }
